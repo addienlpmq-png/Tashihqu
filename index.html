@@ -114,9 +114,74 @@ nav button{font-size:12.5px;padding:10px 1px;line-height:1.15;min-height:44px}
 .rk{min-width:80px;text-align:right;font-weight:600;color:var(--ac);font-size:14px;line-height:1.25}.rk small{display:block;color:var(--mu);font-weight:400;font-size:11px}
 .pb{flex:1;min-width:0}.pb b{font-size:14px}.pb small{display:block;color:var(--mu);font-size:11.5px}
 .ok{color:var(--ac)}
-</style></head><body><main>
-<header class="hero"><button type="button" id="thm" class="thm" aria-label="Ganti tema terang/gelap"></button><div class="ey">LAJNAH PENTASHIHAN MUSHAF AL-QUR’AN</div><h1>Laporan Pentashihan</h1><p id="stat">Catat temuan, laporan jadi dalam satu ketukan.</p></header>
-<nav id="nav"></nav><div id="v"></div>
+
+:root{--tint:#f4f1ea;--gold2:#f8f0e3}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--tint:#1c2622;--gold2:#2a261b}}
+:root[data-theme="dark"]{--tint:#1c2622;--gold2:#2a261b}
+body{font-size:15px}
+.in{max-width:980px;margin:0 auto;padding:0 18px}
+.top{background:var(--bg);border-bottom:1px solid var(--bd);position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+.tbar{display:flex;align-items:center;gap:12px;padding:14px 0;flex-wrap:wrap}
+.logo{width:44px;height:44px;border-radius:12px;background:var(--ac);color:#e6c981;display:grid;place-items:center;flex:none}.logo svg{width:24px;height:24px}
+.ttl{flex:1;min-width:200px}.ttl small{display:block;font-size:11px;letter-spacing:.14em;color:var(--gold);font-weight:600}
+.ttl h1{margin:2px 0 0;font:600 21px/1.15 Fraunces,Georgia,serif}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:99px;background:var(--ac2);border:1px solid var(--bd);color:var(--ac);font-size:13px;font-weight:500}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--ac)}.pill[hidden],.ghost[hidden]{display:none}
+.ib,.ghost{height:40px;border:1px solid var(--bd);background:var(--card);color:var(--ac);border-radius:12px;font:500 13.5px Inter,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:0 14px}
+.ib{width:40px;padding:0;justify-content:center;border-radius:50%}.ib svg,.ghost svg{width:18px;height:18px}.ghost{color:var(--tx)}
+main{max-width:980px;padding:20px 18px 48px}
+.sum{display:flex;gap:18px;justify-content:space-between;align-items:center;flex-wrap:wrap;background:var(--card);border:1px solid var(--bd);border-left:5px solid var(--gold);border-radius:20px;padding:20px 22px;margin-bottom:20px;box-shadow:0 8px 24px rgba(20,60,45,.06)}
+.sum .kd{display:inline-block;background:var(--ac2);color:var(--ac);font:600 12.5px Inter;letter-spacing:.04em;padding:5px 10px;border-radius:8px;margin-right:8px}
+.sum .no{color:var(--mu);font-size:13.5px}.sum h2{font:600 24px/1.25 Fraunces,Georgia,serif;margin:10px 0 0;max-width:560px}
+.kpi{display:flex}.kpi div{padding:0 18px;border-left:1px solid var(--bd);min-width:92px}.kpi div:first-child{border:0}
+.kpi small{display:block;font-size:11px;letter-spacing:.1em;color:var(--mu);text-transform:uppercase;line-height:1.3}
+.kpi b{font:600 26px Fraunces,serif;color:var(--ac)}.kpi b.g{color:var(--gold)}
+#nav{display:flex;gap:4px;background:var(--ac2);border:1px solid var(--bd);border-radius:18px;padding:6px;margin-bottom:20px}
+#nav:empty{display:none}
+#nav button{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;font:500 14.5px Inter,sans-serif;color:var(--mu);border-radius:13px;padding:0 6px;white-space:nowrap}
+#nav button svg{width:18px;height:18px}
+#nav button.on{background:var(--ac);color:#fff;box-shadow:0 4px 12px rgba(20,80,59,.28)}
+:root[data-theme="dark"] #nav button.on{color:#0f1613}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #nav button.on{color:#0f1613}}
+.badge{background:#f1e3c3;color:#8a6a2a;font-size:12px;font-weight:600;border-radius:99px;min-width:22px;height:22px;display:grid;place-items:center;padding:0 6px}
+.card{border-radius:22px;padding:22px}
+.mu{color:var(--mu);font-weight:400}
+.rpanel{background:var(--card);border:1px solid var(--bd);border-radius:22px;padding:24px;box-shadow:0 8px 24px rgba(20,60,45,.05)}
+.rph{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:flex-end;padding-bottom:18px;border-bottom:1px solid var(--bd)}
+.rph h3{font:600 22px Fraunces,Georgia,serif;margin:0}.rph p{margin:4px 0 0;color:var(--mu);font-size:14px}
+.rflt{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.rflt select{width:auto;min-width:200px}.rflt input{width:250px}
+.stc{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:20px 0}
+.stc div{border:1px solid var(--bd);border-radius:18px;padding:16px 18px;background:var(--tint)}
+.stc div:first-child{background:var(--ac2)}.stc div:last-child{background:var(--gold2)}
+.stc small{display:block;font-size:14px;color:var(--mu)}.stc div:last-child small{color:var(--gold)}
+.stc b{display:block;font:600 34px/1.2 Fraunces,serif;margin-top:6px;color:var(--tx)}.stc div:first-child b{color:var(--ac)}.stc div:last-child b{color:var(--gold)}
+.ract{display:flex;justify-content:flex-end;margin:6px 0 16px}
+.catat{height:46px;border:1.5px solid var(--ac);background:transparent;color:var(--ac);border-radius:12px;font:600 14.5px Inter,sans-serif;padding:0 20px;cursor:pointer}.catat:disabled{opacity:.5}
+.rtbl{border:1px solid var(--bd);border-radius:18px;overflow:hidden}
+.rr{display:grid;grid-template-columns:1.1fr 2fr .8fr .7fr .8fr 1.7fr;gap:8px;align-items:center;padding:16px 20px;border-top:1px solid var(--bd)}
+.rr.hd{background:var(--ac2);border:0;font-weight:600;font-size:15px}
+.rr .no2{font-weight:600}.rr .nm{text-align:right}.rr .tmn{text-align:right;font-weight:600;color:var(--gold);font-size:16px}
+.twq{justify-self:start;border:1px solid var(--bd);background:var(--tint);border-radius:8px;font-size:13px;font-weight:600;padding:3px 9px}
+.st2{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.chip{border-radius:99px;background:var(--ac2);color:var(--ac);font-size:13px;font-weight:600;padding:4px 12px;white-space:nowrap}.chip.w{background:var(--gold2);color:var(--gold)}
+.rempty{padding:28px;text-align:center;color:var(--mu)}
+@media (min-width:761px){.rr .mi{display:none}}
+@media (max-width:760px){
+.in,main{padding-left:14px;padding-right:14px}
+.ttl h1{font-size:18px}.sum{padding:16px}.sum h2{font-size:20px}.kpi{width:100%}.kpi div{flex:1;padding:0 12px;min-width:0}.kpi div:first-child{padding-left:0}
+#nav{overflow-x:auto;gap:2px}#nav button{flex:0 0 auto;padding:0 14px}
+.rpanel{padding:16px}.rflt{flex-direction:column;align-items:stretch;width:100%}.rflt select,.rflt input{width:100%}.rflt .seg{align-self:flex-start}
+.stc{grid-template-columns:1fr 1fr;gap:10px}.stc b{font-size:28px}
+.ract .catat{width:100%;height:auto;min-height:46px;padding:10px 14px}
+.rr.hd{display:none}
+.rr{grid-template-columns:1fr auto;grid-template-areas:"no st" "pn pn" "mt mt";gap:6px 10px;padding:14px 16px}
+.rr>:nth-child(1){grid-area:no}.rr>:nth-child(2){grid-area:pn;color:var(--tx)}.rr>:nth-child(6){grid-area:st;justify-self:end}
+.rr>:nth-child(3),.rr>:nth-child(4),.rr>:nth-child(5){display:none}
+.rr .mi{grid-area:mt;display:flex;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--mu);align-items:center}
+.card{padding:16px}
+}
+</style></head><body><header class="top"><div class="in"><div class="tbar"><div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 2l2.6 2.2 3.4-.2.2 3.4L20.4 10l-2.2 2.6.2 3.4-3.4.2L12 18.4l-2.6-2.2-3.4.2-.2-3.4L3.6 10l2.2-2.6-.2-3.4 3.4-.2z" transform="translate(0 1.6)"/><rect x="9.2" y="8.4" width="5.6" height="6.2" rx=".8"/></svg></div><div class="ttl"><small>KEMENTERIAN AGAMA RI · LPMQ</small><h1>Laporan Pentashihan Mushaf</h1></div><span class="pill" id="pillw" hidden><i></i><span id="stat"></span></span><button type="button" id="thm" class="ib" aria-label="Ganti tema terang/gelap"></button><button type="button" id="out" class="ghost" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>Keluar dari kelompok</button></div></div></header>
+<main><div id="sum"></div><nav id="nav"></nav><div id="v"></div>
 </main>
 <div id="cm" class="ov"><video id="cmv" playsinline muted autoplay></video><div class="ovc"><button type="button" class="btn d" id="cmno">Batal</button><button type="button" class="btn" id="cmgo">📷 Ambil foto</button></div></div>
 <div id="cr" class="ov"><div class="crb"><div id="crw"><img id="cri" alt=""><div id="crx"><i data-h="nw"></i><i data-h="ne"></i><i data-h="sw"></i><i data-h="se"></i></div></div></div><div class="ovc"><button type="button" class="btn d" id="crno">Batal</button><button type="button" class="btn s" id="crfull">Tanpa crop</button><button type="button" class="btn" id="crok">Pakai</button></div></div>
@@ -162,7 +227,7 @@ unsubs.push(b.collection("anggota").onSnapshot(q=>{members=q.docs.map(d=>Object.
 unsubs.push(b.collection("aspek").onSnapshot(q=>{aspekDocs={};q.docs.forEach(d=>aspekDocs[d.id]=d.data());refresh()},err));
 const mr=b.collection("anggota").doc(mid(ME));mr.get().then(d=>{const x=d.exists?d.data():null;if(!x||!x.name)return mr.set({name:ME,at:(x&&x.at)||Date.now()},{merge:true})}).catch(err)}
 const saveInfo=()=>{clearTimeout(tmr);tmr=setTimeout(()=>{base().collection("meta").doc("info").set(S.info,{merge:true}).catch(e=>alert("Gagal menyimpan: "+e.message))},600)};
-function setStat(){const el=$("#stat");if(!el)return;el.textContent=G?status+" · "+ME+" · "+members.length+" anggota":"Catat temuan, laporan jadi dalam satu ketukan."}
+function setStat(){const el=$("#stat");if(!el)return;el.textContent=G?status+" · "+ME+" · "+members.length+" anggota":"";const p=$("#pillw");if(p)p.hidden=!G;const o=$("#out");if(o)o.hidden=!G}
 function syncInfo(){document.querySelectorAll("#v [data-k]").forEach(el=>{if(document.activeElement!==el)el.value=S.info[el.dataset.k]||""});updJz()}
 function memHTML(){return members.map((m,i)=>`<div class="a"><span>${i+1}. ${esc(m.name||m.id)}</span>${(m.id===mid(ME)||m.name===ME)?"":`<button class="rm" data-rm="${esc(m.id)}">Hapus</button>`}</div>`).join("")||`<p class="note">Belum ada anggota.</p>`}
 function listHTML(){return `<div class="t" style="margin:18px 2px 8px"><h2 style="margin:0">Temuan kelompok (${S.tm.length})</h2>${S.tm.length>1?`<button class="rm" id="autosort" style="color:var(--ac)">Urutkan otomatis</button>`:""}</div>`+S.tm.map((r,i)=>`<div class="card"><div class="t"><span>${i+1}. Juz ${esc(r.juz)} · ${esc(r.surah)} : ${esc(r.ayat)} · Hal ${esc(r.hal)}</span></div><div class="note">${esc(r.ket)}</div><div class="ims">${["tul","per"].map(k=>`<div>${r[k]?`<img src="${r[k].d}">`:""}</div>`).join("")}</div><div class="ctl"><span class="note">oleh ${esc(r.author)}</span><span><button class="mv" data-mv="${r.id}|u" ${i===0?"disabled":""}>▲</button><button class="mv" data-mv="${r.id}|d" ${i===S.tm.length-1?"disabled":""}>▼</button>${r.author===ME?`<button class="mv" data-edit="${r.id}" style="color:var(--ac)">Edit</button><button class="mv" data-del="${r.id}" style="color:var(--bad)">Hapus</button>`:""}</span></div></div>`).join("")}
@@ -173,14 +238,17 @@ function sortAuto(){const arr=S.tm.slice().sort(cmpT),bt=db.batch();arr.forEach(
 async function wipeAll(){const b=base();for(const c of ["temuan","aspek"]){const q=await b.collection(c).get();let bt=db.batch(),n=0;for(const d of q.docs){bt.delete(d.ref);if(++n%400===0){await bt.commit();bt=db.batch()}}await bt.commit()}}
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const $=s=>document.querySelector(s);
-const TABS=[["info","Info"],["aspek","Aspek"],["temuan","Temuan"],["rekap","Rekap"],["buat","Laporan"]];
+/* Rekap di urutan paling akhir */
+const TABS=[["info","Info"],["aspek","Aspek"],["temuan","Temuan"],["buat","Laporan"],["rekap","Rekap"]];
+const IC={info:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h6"/>',aspek:'<path d="M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/>',temuan:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>',buat:'<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>',rekap:'<path d="M6 20V10M12 20V4M18 20v-7"/>'};
+function sumHT(){const el=$("#sum");if(!el)return;if(!G){el.innerHTML="";return}try{const I=S.info||{},a=A1.filter((_,i)=>comb("a1",i)).length;el.innerHTML=`<section class="sum"><div><span class="kd">KODE: ${esc(G)}</span><span class="no">No. Naskah: ${esc(I.naskah||"-")}${I.mushaf?" · Penerbit "+esc(I.mushaf):""}</span><h2>Mushaf Al-Qur’an Al-Karim Rasm Usmani (Standar Indonesia)</h2></div><div class="kpi"><div><small>Aspek diperiksa</small><b>${a} / ${A1.length}</b></div><div><small>Total temuan</small><b class="g">${S.tm.length}</b></div><div><small>Anggota aktif</small><b>${members.length}</b></div></div></section>`}catch(x){}}
 
-function nav(){$("#nav").innerHTML=G?TABS.map(([k,n])=>`<button data-t="${k}" class="${tab===k?"on":""}">${n}${k==="temuan"?" ("+S.tm.length+")":""}</button>`).join(""):""}
+function nav(){$("#nav").innerHTML=G?TABS.map(([k,n])=>`<button data-t="${k}" class="${tab===k?"on":""}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${IC[k]}</svg>${n}${k==="temuan"&&S.tm.length?`<span class="badge">${S.tm.length}</span>`:""}</button>`).join(""):"";sumHT()}
 function readImg(f,max=720){return new Promise(r=>{const i=new Image();i.onload=()=>{const s=Math.min(1,max/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=Math.round(i.width*s);c.height=Math.round(i.height*s);const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);r({d:c.toDataURL("image/jpeg",.7),w:c.width,h:c.height});URL.revokeObjectURL(i.src)};i.src=URL.createObjectURL(f)})}
 function mk(list,store,pre){const me=myA()[store]||{};return list.map((it,i)=>{const t=typeof it==="string"?it:it.t,j=typeof it==="string"?"":it.j,v=me[i]||0,g=comb(store,i);return `<div class="a"><span>${j?`<small>${esc(j)}</small>`:""}${pre}${esc(t)}<small>Kelompok: ${["-","✓","✗"][g]}</small></span><button class="m ${v?"s"+v:""}" data-s="${store}" data-i="${i}">${["-","✓","✗"][v]}</button></div>`}).join("")}
 function render(){nav();setStat();if(!G){renderGate();return}const v=$("#v"),I=S.info;
 if(tab==="info"){const F=(l,k,ph="",ty="text")=>`<div class="f"><label>${l}</label><input type="${ty}" data-k="${k}" value="${esc(I[k])}" placeholder="${ph}"></div>`;
-v.innerHTML=`<div class="card"><div class="t">Data naskah</div><div class="row2">${F("No. Naskah","naskah","203/2025")}${F("Kelompok","kelompok","Kelompok 2")}</div>${F("Nama Penerbit","mushaf","Cordoba")}</div><div class="card"><div class="t">Waktu pentashihan</div><div class="row2">${F("Mulai","mulai","","date")}${F("Akhir","akhir","","date")}</div></div><div class="card"><div class="t">Jumlah juz kelompok</div>${F("Juz yang diterima kelompok (kosongkan = otomatis)","juz","","number")}<p class="note" id="jzh"></p></div><div class="card"><div class="t">Penutup laporan</div><div class="row2">${F("Kota","kota")}${F("Tanggal laporan","tgl","","date")}</div>${F("Rekomendasi","rekomendasi","Naskah dikembalikan kepada penerbit untuk diperbaiki")}<div class="f"><label>Catatan umum (satu baris = satu poin bernomor)</label><textarea data-k="catatan" rows="4">${esc(I.catatan)}</textarea></div></div><div class="card"><div class="t">Nama Pentashih</div><p class="note">Nama-nama anggota kelompok yang menashih naskah ini. Terisi otomatis saat anggota masuk dengan kode kelompok, dan dipakai di laporan.</p><div id="mem">${memHTML()}</div></div><div class="card"><div class="t">Akun</div><p class="note">Masuk sebagai <b>${esc(ME)}</b><br>Kode kelompok: <b>${esc(G)}</b></p><button class="btn d" id="out">Keluar dari kelompok</button></div>`;updJz()}
+v.innerHTML=`<div class="card"><div class="t">Data naskah</div><div class="row2">${F("No. Naskah","naskah","203/2025")}${F("Kelompok","kelompok","Kelompok 2")}</div>${F("Nama Penerbit","mushaf","Cordoba")}</div><div class="card"><div class="t">Waktu pentashihan</div><div class="row2">${F("Mulai","mulai","","date")}${F("Akhir","akhir","","date")}</div></div><div class="card"><div class="t">Jumlah juz kelompok</div>${F("Juz yang diterima kelompok (kosongkan = otomatis)","juz","","number")}<p class="note" id="jzh"></p></div><div class="card"><div class="t">Penutup laporan</div><div class="row2">${F("Kota","kota")}${F("Tanggal laporan","tgl","","date")}</div>${F("Rekomendasi","rekomendasi","Naskah dikembalikan kepada penerbit untuk diperbaiki")}<div class="f"><label>Catatan umum (satu baris = satu poin bernomor)</label><textarea data-k="catatan" rows="4">${esc(I.catatan)}</textarea></div></div><div class="card"><div class="t">Nama Pentashih</div><p class="note">Nama-nama anggota kelompok yang menashih naskah ini. Terisi otomatis saat anggota masuk dengan kode kelompok, dan dipakai di laporan.</p><div id="mem">${memHTML()}</div></div><div class="card"><div class="t">Akun</div><p class="note">Masuk sebagai <b>${esc(ME)}</b><br>Kode kelompok: <b>${esc(G)}</b></p></div>`;updJz()}
 else if(tab==="aspek"){v.innerHTML=`<p class="note">Ketuk tombol untuk ganti: - → ✓ (sahih) → ✗ (salah). Ini penilaian anda sendiri. Di laporan, aspek menjadi ✗ jika ada satu anggota yang menandai salah.</p><h2>Aspek pentashihan mushaf</h2><div class="card">${mk(A1,"a1","Kesahihan ")}</div><h2>Aspek per jenis naskah</h2><div class="card">${mk(A2F,"a2","Kesahihan ")}</div>`}
 else if(tab==="rekap"){v.innerHTML=rekapHTML();if(!RK.data&&!RK.busy&&!RK.err)loadRK()}
 else if(tab==="temuan"){const D=draft;const fld=(k,n)=>{const m=D[k+"M"]||"f";return `<div class="fld"><div class="t2"><b>${n}</b><span class="seg"><button data-m="${k}|f" class="${m==="f"?"on":""}">Foto</button><button data-m="${k}|t" class="${m==="t"?"on":""}">Teks</button></span></div>${m==="f"?`${D[k]?`<img class="big" src="${D[k].d}">`:`<div class="pv">Belum ada foto</div>`}<input type="file" accept="image/*" data-im="${k}"><div class="cb"><button type="button" class="btn s" data-cam="${k}">📷 Kamera</button>${D[k]?`<button type="button" class="btn s" data-recrop="${k}">✂ Crop ulang</button>`:""}</div>`:`${tb(k)}<textarea data-d="${k}T" dir="auto" rows="2" class="ar" style="${sty(k)}" placeholder="Ketik teks…">${esc(D[k+"T"])}</textarea>`}</div>`};const pv=(k,n)=>`<div>${n}${D[k]?`<img src="${D[k].d}">`:`<div class="pv">kosong</div>`}<input type="file" accept="image/*" data-im="${k}"></div>`;
@@ -214,13 +282,16 @@ const ps=Object.values(P).sort((a,b)=>b.j-a.j||String(a.name).localeCompare(b.na
 ls=all.filter(r=>!f||[r.naskah,r.mushaf,r.kelompok,r.g===G?r.g:"",(r.anggota||[]).map(a=>a.name).join(" ")].join(" ").toLowerCase().includes(f)).sort((a,b)=>(b.akhir||"").localeCompare(a.akhir||"")||(b.at||0)-(a.at||0)),
 tot=ps.reduce((s,p)=>s+Math.floor(p.j/30),0);
 const pr=ps.map(p=>{const n=Math.floor(p.j/30),s=p.j%30;return`<div class="a"><div class="pb"><b>${esc(p.name)}</b><small>${p.j} juz dari ${p.n} naskah/kelompok</small><div class="bar"><i style="width:${n&&!s?100:Math.round(s/30*100)}%"></i></div></div><div class="rk">${n} naskah<small>${s?"+ "+s+" juz":"genap"}</small></div></div>`}).join("")||`<p class="note">Belum ada pentashih tercatat pada triwulan ini.</p>`;
-const lr=ls.map(r=>`<div class="a"><div class="pb"><b>${esc(r.naskah)}</b>${r.mushaf?" · "+esc(r.mushaf):""}<small>${esc(r.kelompok||"Kelompok ?")}${r.g===G?" · kode "+esc(r.g):""} · ${fd(r.mulai)||"?"}${r.akhir&&r.akhir!==r.mulai?" s.d. "+fd(r.akhir):""}</small><small>${r.juz} juz${r.manual?" (manual)":""} · ${(r.anggota||[]).length} pentashih · ${r.temuan||0} temuan</small></div>${r.g===G?`<button class="rm" data-rkd="${esc(r.id)}">Hapus</button>`:""}</div>`).join("")||`<p class="note">${f?"Tidak ada yang cocok.":"Belum ada naskah diarsipkan pada triwulan ini."}</p>`;
-return`<div class="card"><div class="t">Pentashih (${ps.length})</div><p class="note">${tot} naskah selesai, dihitung per orang.</p>${pr}</div><div class="card"><div class="t">Naskah tercatat (${ls.length})</div>${lr}</div>`}
+const dn=r=>(+r.juz||0)>=30,sj=ls.reduce((s,r)=>s+(+r.juz||0),0),sk=ls.reduce((s,r)=>s+(+r.temuan||0),0),sd=ls.filter(dn).length;
+const cards=`<div class="stc"><div><small>Total Naskah</small><b>${ls.length}</b></div><div><small>Sudah Ditashih</small><b>${sd}</b></div><div><small>Total Juz Diperiksa</small><b>${sj.toLocaleString("id-ID")}</b></div><div><small>Akumulasi Temuan</small><b>${sk.toLocaleString("id-ID")}</b></div></div>`;
+const tr=ls.map(r=>`<div class="rr"><span class="no2">${esc(r.naskah)}</span><span>${esc(r.mushaf||"-")}<small class="mu">${r.g===G?" · "+esc(r.kelompok||"kelompok ini"):""}</small></span><span class="twq">TW${String(r.q||"").split("-Q")[1]||"?"}</span><span class="nm">${r.juz}</span><span class="tmn">${r.temuan||0}</span><span class="st2"><span class="chip ${dn(r)?"":"w"}">${dn(r)?"Sudah Ditashih":"Proses Tashih"}</span>${r.g===G?`<button class="rm" data-rkd="${esc(r.id)}">Hapus</button>`:""}</span><span class="mi"><span class="twq">TW${String(r.q||"").split("-Q")[1]||"?"}</span><span>${r.juz} juz</span><span>${(r.anggota||[]).length} pentashih</span><span>${r.temuan||0} temuan</span></span></div>`).join("")||`<div class="rempty">${f?"Tidak ada naskah yang cocok.":"Belum ada naskah diarsipkan pada triwulan ini."}</div>`;
+const nas=esc((S.info.naskah||"").trim()||"-");
+return cards+`<div class="ract"><button class="catat" id="arc2">+ Catat Naskah Aktif (${nas}) ke Tabel Rekap</button></div><div class="rtbl"><div class="rr hd"><span>No. Naskah</span><span>Penerbit</span><span>Triwulan</span><span class="nm">Juz</span><span class="nm">Temuan</span><span>Status</span></div>${tr}</div><h2>Capaian pentashih (${ps.length})</h2><div class="card"><p class="note" style="margin-top:0">${tot} naskah selesai, dihitung per orang. Satu pentashih dihitung menyelesaikan 1 naskah setiap terkumpul 30 juz, dari naskah atau penerbit mana pun. Hanya naskah yang sudah disimpan ke riwayat yang terhitung.</p>${pr}</div>`}
 function updRk(){const e=$("#rkb");if(e)e.innerHTML=rekapBody()}
 function rekapHTML(){if(RK.err)return`<div class="card"><div class="t">Rekap triwulan</div><p class="note" style="color:var(--bad)">${esc(RK.err)}</p><button class="btn s" id="rkre" style="border:1px solid var(--bd)">Coba lagi</button></div>`;
 if(!RK.data)return`<div class="card"><p class="note">Memuat riwayat…</p></div>`;
 const all=RK.data.filter(r=>RK.scope==="all"||r.g===G),cq=qOf({}),qs=[...new Set(all.map(r=>r.q).concat(cq))].sort().reverse();if(!qs.includes(RK.q))RK.q=cq;
-return`<div class="card"><div class="t2"><div class="t">Rekap triwulan</div><span class="seg"><button data-rks="all" class="${RK.scope==="all"?"on":""}">Semua</button><button data-rks="g" class="${RK.scope==="g"?"on":""}">Kelompok ini</button></span></div><select data-rk="q">${qs.map(q=>`<option value="${q}" ${q===RK.q?"selected":""}>${qLbl(q)}</option>`).join("")}</select><label>Cari naskah, penerbit, atau nama</label><input data-rk="f" value="${esc(RK.f)}" placeholder="mis. 203/2025, Cordoba, atau nama pentashih"><p class="note" style="margin-top:10px">Satu pentashih dihitung menyelesaikan 1 naskah setiap terkumpul 30 juz, dari naskah atau penerbit mana pun. Hanya naskah yang sudah disimpan ke riwayat yang terhitung.</p></div><div id="rkb">${rekapBody()}</div>`}
+return`<div class="rpanel"><div class="rph"><div><h3>Rekapitulasi Pentashihan Triwulan</h3><p>Monitoring capaian naskah, juz, dan total temuan per periode</p></div><div class="rflt"><span class="seg"><button data-rks="all" class="${RK.scope==="all"?"on":""}">Semua</button><button data-rks="g" class="${RK.scope==="g"?"on":""}">Kelompok ini</button></span><select data-rk="q">${qs.map(q=>`<option value="${q}" ${q===RK.q?"selected":""}>${qLbl(q)}</option>`).join("")}</select><input data-rk="f" value="${esc(RK.f)}" placeholder="Cari penerbit / no. naskah…"></div></div><div id="rkb">${rekapBody()}</div></div>`}
 document.addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;
 if(b.id==="thm"){setTheme(themeNow()==="dark"?"light":"dark",1);return}
 if(b.dataset.hi!==undefined){const h=getHist()[+b.dataset.hi];if(h){$("#gc").value=h.code;$("#gn").value=h.name}return}
@@ -243,7 +314,7 @@ if(b.dataset.t){tab=b.dataset.t;render();return}
 if(b.dataset.rks){RK.scope=b.dataset.rks;render();return}
 if(b.id==="rkre"){RK.err="";RK.data=null;render();return}
 if(b.dataset.rkd){if(!confirm("Hapus catatan riwayat ini dari rekap?"))return;db.collection("riwayat").doc(b.dataset.rkd).delete().then(()=>{if(RK.data)RK.data=RK.data.filter(r=>r.id!==b.dataset.rkd);if(tab==="rekap")render()}).catch(x=>alert(x.message));return}
-if(b.id==="arc"){const m=$("#amsg")||{};b.disabled=true;m.textContent="Menyimpan…";try{const e=await saveArc();m.textContent=e||"Tersimpan. Naskah ini sudah masuk rekap triwulan."}catch(x){m.textContent="Gagal: "+(x.code==="permission-denied"?"aturan Firestore belum mengizinkan koleksi riwayat":x.message)}b.disabled=false;return}
+if(b.id==="arc2"){b.disabled=true;try{const e=await saveArc();if(e)alert(e)}catch(x){alert("Gagal: "+(x.code==="permission-denied"?"aturan Firestore belum mengizinkan koleksi riwayat":x.message))}b.disabled=false;if(tab==="rekap")render();return}if(b.id==="arc"){const m=$("#amsg")||{};b.disabled=true;m.textContent="Menyimpan…";try{const e=await saveArc();m.textContent=e||"Tersimpan. Naskah ini sudah masuk rekap triwulan."}catch(x){m.textContent="Gagal: "+(x.code==="permission-denied"?"aturan Firestore belum mengizinkan koleksi riwayat":x.message)}b.disabled=false;return}
 if(b.dataset.s){const st=b.dataset.s,i=b.dataset.i,id=mid(ME),me=aspekDocs[id]=Object.assign({name:ME,a1:{},a2:{}},aspekDocs[id]);me[st]=Object.assign({},me[st]);const nv=((me[st][i]||0)+1)%3;me[st][i]=nv;base().collection("aspek").doc(id).set({name:ME,[st]:{[i]:nv}},{merge:true}).catch(x=>alert("Gagal menyimpan: "+x.message));render();return}
 if(b.dataset.f){const [k,a]=b.dataset.f.split("|");const F=draft[k+"F"]=fm(k);if(a==="b")F.b=F.b?0:1;else if(a==="i")F.i=F.i?0:1;else F.a=F.a===a.slice(2)?"auto":a.slice(2);render();return}
 if(b.dataset.m){const [k,m]=b.dataset.m.split("|");draft[k+"M"]=m;render();return}
